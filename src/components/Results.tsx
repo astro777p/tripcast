@@ -87,6 +87,13 @@ export default function Results({ forecast, onReset, onReload }: ResultsProps) {
             <RotateCcw className="w-3.5 h-3.5" strokeWidth={2} />
           </button>
           <button
+            onClick={scrollToPacking}
+            className="flex items-center gap-1.5 text-xs font-medium text-accent-600 hover:text-accent-700 transition-colors"
+          >
+            <Luggage className="w-3.5 h-3.5" strokeWidth={2} />
+            Packing list
+          </button>
+          <button
             onClick={onReset}
             className="bg-accent-500 hover:bg-accent-600 text-white text-sm font-semibold px-4 py-1.5 rounded-lg transition-colors"
           >
@@ -118,17 +125,6 @@ export default function Results({ forecast, onReset, onReload }: ResultsProps) {
             />
           </div>
         ))}
-      </div>
-
-      {/* Jump to packing list */}
-      <div className="flex justify-center mt-5">
-        <button
-          onClick={scrollToPacking}
-          className="flex items-center gap-2 text-sm font-medium text-accent-600 hover:text-accent-700 transition-colors"
-        >
-          <Luggage className="w-4 h-4" strokeWidth={2} />
-          Jump to packing list
-        </button>
       </div>
 
       <div ref={packingRef}>
