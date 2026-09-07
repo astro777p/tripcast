@@ -1,0 +1,27 @@
+import { WeatherSvg } from 'weather-icons-animated';
+import type { WeatherState } from 'weather-icons-animated';
+import type { Condition } from '@/types';
+
+const CONDITION_MAP: Record<Condition, WeatherState> = {
+  clear: 'sunny',
+  cloudy: 'partlycloudy',
+  overcast: 'cloudy',
+  rain: 'rainy',
+  storm: 'lightning-rainy',
+  snow: 'snowy',
+};
+
+interface WeatherIconProps {
+  condition: Condition;
+  size?: number;
+  className?: string;
+}
+
+export default function WeatherIcon({ condition, size = 48, className = '' }: WeatherIconProps) {
+  const state = CONDITION_MAP[condition];
+  return (
+    <div className={className} style={{ color: '#2C5F7C' }}>
+      <WeatherSvg state={state} width={size} height={size} />
+    </div>
+  );
+}
