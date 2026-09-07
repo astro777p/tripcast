@@ -1,9 +1,9 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect, useRef } from 'react';
 import type { TripForecast, TempUnit, WindUnit } from '@/types';
 import DayCard from './DayCard';
 import DayDetailModal from './DayDetailModal';
 import PackingList from './PackingList';
-import { RotateCcw } from 'lucide-react';
+import { RotateCcw, ArrowUp, Luggage } from 'lucide-react';
 
 interface ResultsProps {
   forecast: TripForecast;
@@ -15,6 +15,24 @@ export default function Results({ forecast, onReset, onReload }: ResultsProps) {
   const [tempUnit, setTempUnit] = useState<TempUnit>('C');
   const [windUnit, setWindUnit] = useState<WindUnit>('kmh');
   const [expandedDate, setExpandedDate] = useState<string | null>(null);
+  const [showTopBtn, setShowTopBtn] = useState(false);
+  const packingRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function onScroll() {
+      setShowTopBtn(window.scrollY > 400);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  function scrollToPacking() {
+    packingRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 
   const { warmestDate, coolestDate } = useMemo(() => {
     if (forecast.days.length === 0) return { warmestDate: null, coolestDate: null };
@@ -70,7 +88,7 @@ export default function Results({ forecast, onReset, onReload }: ResultsProps) {
           </button>
           <button
             onClick={onReset}
-            className="text-sm font-medium text-accent-600 hover:text-accent-700 transition-colors"
+            className="bg-accent-500 hover:bg-accent-600 text-white text-sm font-semibold px-4 py-1.5 rounded-lg transition-colors"
           >
             New search
           </button>
@@ -102,7 +120,20 @@ export default function Results({ forecast, onReset, onReload }: ResultsProps) {
         ))}
       </div>
 
-      <PackingList items={forecast.packingList} />
+      {/* Jump to packing list */}
+      <div className="flex justify-center mt-5">
+        <button
+          onClick={scrollToPacking}
+          className="flex items-center gap-2 text-sm font-medium text-accent-600 hover:text-accent-700 transition-colors"
+        >
+          <Luggage className="w-4 h-4" strokeWidth={2} />
+          Jump to packing list
+        </button>
+      </div>
+
+      <div ref={packingRef}>
+        <PackingList items={forecast.packingList} />
+      </div>
 
       {expandedDay && (
         <DayDetailModal
@@ -111,6 +142,17 @@ export default function Results({ forecast, onReset, onReload }: ResultsProps) {
           windUnit={windUnit}
           onClose={() => setExpandedDate(null)}
         />
+      )}
+
+      {/* Floating back-to-top button */}
+      {showTopBtn && (
+        <button
+          onClick={scrollToTop}
+          className="fixed bottom-5 right-5 w-11 h-11 rounded-full bg-accent-500 hover:bg-accent-600 text-white flex items-center justify-center shadow-lg transition-colors animate-fade-in z-40"
+          aria-label="Back to top"
+        >
+          <ArrowUp className="w-5 h-5" strokeWidth={2} />
+        </button>
       )}
     </div>
   );
