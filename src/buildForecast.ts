@@ -6,6 +6,7 @@ import type {
   Severity,
   TripForecast,
 } from '@/types';
+import { getDayVerdict, getPackingList } from '@/lib/verdictLogic';
 
 const SEVERITY_RANK: Record<Severity, number> = { good: 0, caution: 1, avoid: 2 };
 
@@ -26,90 +27,6 @@ function inferCondition(rainChance: number, precipitation: number, high: number)
   if (rainChance >= 20) return 'cloudy';
   if (precipitation > 0) return 'overcast';
   return 'clear';
-}
-
-function inferVerdict(
-  high: number,
-  feelsLike: number,
-  rainChance: number,
-  precipitation: number,
-  windSpeed: number,
-  uv: number,
-  low: number,
-  condition: Condition,
-): { verdict: string; severity: Severity } {
-  if (high >= 33 || feelsLike >= 36) {
-    return {
-      severity: 'avoid',
-      verdict: 'Avoid being outside between 11am and 4pm when the heat peaks.',
-    };
-  }
-  if (condition === 'snow') {
-    return {
-      severity: 'avoid',
-      verdict: 'Snow is in the forecast — dress warm and leave extra time to get around.',
-    };
-  }
-  if (rainChance >= 70 || precipitation >= 8) {
-    return {
-      severity: 'caution',
-      verdict: 'Carry a raincoat and plan indoor activities for the afternoon.',
-    };
-  }
-  if (uv >= 10) {
-    return {
-      severity: 'caution',
-      verdict: 'The UV index is high enough that sunscreen is not optional.',
-    };
-  }
-  if (windSpeed >= 24) {
-    return {
-      severity: 'caution',
-      verdict: 'Cool and windy enough to want a jacket, but no real rain expected.',
-    };
-  }
-  if (rainChance >= 40) {
-    return {
-      severity: 'caution',
-      verdict: 'Comfortable for walking around, with only a slight shower risk.',
-    };
-  }
-  if (low <= 7) {
-    return {
-      severity: 'caution',
-      verdict: 'Chilly enough that you will want layers, especially in the morning.',
-    };
-  }
-  if (condition === 'clear' && high >= 20) {
-    return {
-      severity: 'good',
-      verdict: 'A genuinely lovely day to spend outdoors.',
-    };
-  }
-  return {
-    severity: 'good',
-    verdict: 'A solid travel day with nothing in the forecast to work around.',
-  };
-}
-
-function buildPackingList(days: DayForecast[]): string[] {
-  const items = new Set<string>();
-
-  for (const day of days) {
-    if (day.high >= 29) items.add('Sunscreen (SPF 50)');
-    if (day.uv >= 7) items.add('Sunglasses');
-    if (day.rainChance >= 40) items.add('Rain jacket');
-    if (day.low <= 13) items.add('Light jacket');
-    if (day.low <= 7) items.add('Warm layers');
-    if (day.windSpeed >= 24) items.add('Windbreaker');
-    if (day.high >= 27 && day.low >= 16) items.add('Breathable clothing');
-    if (day.high <= 21 && day.low >= 7) items.add('Long sleeves');
-    if (day.condition === 'snow') items.add('Insulated coat');
-  }
-
-  items.add('Comfortable walking shoes');
-
-  return Array.from(items);
 }
 
 function buildSummary(days: DayForecast[]): string {
@@ -147,26 +64,15 @@ function cityLabel(place: GeocodeMatch): string {
 
 export function buildForecastFromDaily(place: GeocodeMatch, daily: DailyForecast): TripForecast {
   const days: DayForecast[] = daily.time.map((date, i) => {
-    const high = Math.round(num(daily.temperature_2m_max[i]));
-    const low = Math.round(num(daily.temperature_2m_min[i]));
-    const feelsLike = Math.round(num(daily.apparent_temperature_max[i]));
-    const rainChance = Math.round(num(daily.precipitation_probability_max[i]));
-    const precipitation = Math.round(num(daily.precipitation_sum[i]) * 10) / 10;
-    const uv = Math.round(num(daily.uv_index_max[i]));
-    const windSpeed = Math.round(num(daily.wind_speed_10m_max[i]));
+    const high = num(daily.temperature_2m_max[i]);
+    const low = num(daily.temperature_2m_min[i]);
+    const feelsLike = num(daily.apparent_temperature_max[i]);
+    const rainChance = num(daily.precipitation_probability_max[i]);
+    const precipitation = num(daily.precipitation_sum[i]);
+    const uv = num(daily.uv_index_max[i]);
+    const windSpeed = num(daily.wind_speed_10m_max[i]);
     const condition = inferCondition(rainChance, precipitation, high);
-    const { verdict, severity } = inferVerdict(
-      high,
-      feelsLike,
-      rainChance,
-      precipitation,
-      windSpeed,
-      uv,
-      low,
-      condition,
-    );
-
-    return {
+    const baseDay: DayForecast = {
       date,
       high,
       low,
@@ -179,6 +85,20 @@ export function buildForecastFromDaily(place: GeocodeMatch, daily: DailyForecast
       sunrise: formatClock(daily.sunrise[i]),
       sunset: formatClock(daily.sunset[i]),
       condition,
+      verdict: '',
+      severity: 'good',
+      temperature_2m_max: daily.temperature_2m_max[i],
+      temperature_2m_min: daily.temperature_2m_min[i],
+      apparent_temperature_max: daily.apparent_temperature_max[i],
+      precipitation_probability_max: daily.precipitation_probability_max[i],
+      precipitation_sum: daily.precipitation_sum[i],
+      uv_index_max: daily.uv_index_max[i],
+      wind_speed_10m_max: daily.wind_speed_10m_max[i],
+    };
+    const { text: verdict, severity } = getDayVerdict(baseDay);
+
+    return {
+      ...baseDay,
       verdict,
       severity,
     };
@@ -190,6 +110,6 @@ export function buildForecastFromDaily(place: GeocodeMatch, daily: DailyForecast
     longitude: place.longitude,
     summary: buildSummary(days),
     days,
-    packingList: buildPackingList(days),
+    packingList: getPackingList(days),
   };
 }

@@ -4,6 +4,7 @@ import DayCard from './DayCard';
 import DayDetailModal from './DayDetailModal';
 import PackingList from './PackingList';
 import { RotateCcw, ArrowUp, Luggage } from 'lucide-react';
+import { getPackingList } from '@/lib/verdictLogic';
 
 interface ResultsProps {
   forecast: TripForecast;
@@ -128,7 +129,7 @@ export default function Results({ forecast, onReset, onReload }: ResultsProps) {
       </div>
 
       <div ref={packingRef}>
-        <PackingList items={forecast.packingList} />
+        <PackingList items={getPackingList(forecast.days)} />
       </div>
 
       {expandedDay && (

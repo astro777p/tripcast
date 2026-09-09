@@ -17,6 +17,13 @@ export interface DayForecast {
   condition: Condition;
   verdict: string;
   severity: Severity;
+  temperature_2m_max?: number | null;
+  temperature_2m_min?: number | null;
+  apparent_temperature_max?: number | null;
+  precipitation_probability_max?: number | null;
+  precipitation_sum?: number | null;
+  uv_index_max?: number | null;
+  wind_speed_10m_max?: number | null;
 }
 
 export interface GeocodeMatch {

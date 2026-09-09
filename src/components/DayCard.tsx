@@ -2,6 +2,7 @@ import type { DayForecast, Severity, TempUnit, WindUnit } from '@/types';
 import { convertTemp, convertWind, tempLabel, windLabel } from '@/utils/units';
 import { Droplets, Wind, ChevronRight } from 'lucide-react';
 import WeatherIcon from './WeatherIcon';
+import { getDayVerdict } from '@/lib/verdictLogic';
 
 const SEVERITY_DOT: Record<Severity, string> = {
   good: 'bg-severity-good',
@@ -23,6 +24,8 @@ interface DayCardProps {
 }
 
 export default function DayCard({ day, tempUnit, windUnit, tag, onExpand }: DayCardProps) {
+  const verdict = getDayVerdict(day);
+
   return (
     <button
       onClick={onExpand}
@@ -31,7 +34,7 @@ export default function DayCard({ day, tempUnit, windUnit, tag, onExpand }: DayC
       {/* Top row: date + dot (left), weather icon (right) */}
       <div className="flex items-start justify-between mb-3">
         <div className="flex items-center gap-2">
-          <span className={`w-2.5 h-2.5 rounded-full flex-shrink-0 ${SEVERITY_DOT[day.severity]}`} />
+          <span className={`w-2.5 h-2.5 rounded-full flex-shrink-0 ${SEVERITY_DOT[verdict.severity]}`} />
           <span className="text-sm font-medium text-accent-700">
             {formatDateLong(day.date)}
           </span>
@@ -41,7 +44,7 @@ export default function DayCard({ day, tempUnit, windUnit, tag, onExpand }: DayC
 
       {/* Verdict — largest, boldest element */}
       <p className="text-lg font-bold text-[#1A1D1F] leading-snug mb-4">
-        {day.verdict}
+        {verdict.text}
       </p>
 
       {/* Temperature block */}
