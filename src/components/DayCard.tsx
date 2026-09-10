@@ -2,7 +2,7 @@ import type { DayForecast, Severity, TempUnit, WindUnit } from '@/types';
 import { convertTemp, convertWind, tempLabel, windLabel } from '@/utils/units';
 import { Droplets, Wind, ChevronRight } from 'lucide-react';
 import WeatherIcon from './WeatherIcon';
-import { getDayVerdict } from '@/lib/verdictLogic';
+import { getDayVerdict } from '@/buildForecast';
 
 const SEVERITY_DOT: Record<Severity, string> = {
   good: 'bg-severity-good',

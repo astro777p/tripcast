@@ -3,7 +3,7 @@ import type { DayForecast, TempUnit, WindUnit } from '@/types';
 import { convertTemp, convertWind, tempLabel, windLabel } from '@/utils/units';
 import { Droplets, Wind, Sun, Sunrise, Sunset, X, Gauge } from 'lucide-react';
 import WeatherIcon from './WeatherIcon';
-import { getDayVerdict } from '@/lib/verdictLogic';
+import { getDayVerdict } from '@/buildForecast';
 
 interface DayDetailModalProps {
   day: DayForecast;

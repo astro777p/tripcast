@@ -20,10 +20,17 @@ export interface DayForecast {
   temperature_2m_max?: number | null;
   temperature_2m_min?: number | null;
   apparent_temperature_max?: number | null;
+  apparent_temperature_min?: number | null;
   precipitation_probability_max?: number | null;
   precipitation_sum?: number | null;
+  precipitation_hours?: number | null;
+  relative_humidity_2m_mean?: number | null;
   uv_index_max?: number | null;
   wind_speed_10m_max?: number | null;
+  wind_gusts_10m_max?: number | null;
+  daylight_duration?: number | null;
+  sunshine_duration?: number | null;
+  weathercode?: number | null;
 }
 
 export interface GeocodeMatch {
@@ -40,12 +47,19 @@ export interface DailyForecast {
   temperature_2m_max: (number | null)[];
   temperature_2m_min: (number | null)[];
   apparent_temperature_max: (number | null)[];
+  apparent_temperature_min: (number | null)[];
+  relative_humidity_2m_mean: (number | null)[];
   precipitation_probability_max: (number | null)[];
   precipitation_sum: (number | null)[];
+  precipitation_hours: (number | null)[];
   uv_index_max: (number | null)[];
   wind_speed_10m_max: (number | null)[];
+  wind_gusts_10m_max: (number | null)[];
   sunrise: string[];
   sunset: string[];
+  daylight_duration: (number | null)[];
+  sunshine_duration: (number | null)[];
+  weathercode: (number | null)[];
 }
 
 export interface TripForecast {
