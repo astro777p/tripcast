@@ -62,7 +62,7 @@ export default function Results({ forecast, onReset, onReload }: ResultsProps) {
       {/* Top bar: city, unit toggles, reload, new search */}
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
         <span className="text-sm font-medium text-accent-700">{forecast.city}</span>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3 order-3 basis-full pt-2 sm:order-none sm:basis-auto sm:pt-0">
           <div className="flex items-center gap-1">
             <button
               onClick={toggleTemp}
@@ -93,13 +93,13 @@ export default function Results({ forecast, onReset, onReload }: ResultsProps) {
             <Luggage className="w-3.5 h-3.5" strokeWidth={2} />
             Packing list
           </button>
-          <button
-            onClick={onReset}
-            className="bg-accent-500 hover:bg-accent-600 text-white text-sm font-semibold px-4 py-1.5 rounded-lg transition-colors"
-          >
-            New search
-          </button>
         </div>
+        <button
+          onClick={onReset}
+          className="order-2 bg-accent-500 hover:bg-accent-600 text-white text-sm font-semibold px-4 py-1.5 rounded-lg transition-colors sm:order-none"
+        >
+          New search
+        </button>
       </div>
 
       <h1 className="text-2xl sm:text-3xl font-extrabold text-[#1A1D1F] leading-tight mb-6 animate-fade-in-up">

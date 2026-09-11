@@ -23,6 +23,9 @@ export interface DayForecast {
   apparent_temperature_min?: number | null;
   precipitation_probability_max?: number | null;
   precipitation_sum?: number | null;
+  rain_sum?: number | null;
+  showers_sum?: number | null;
+  snowfall_sum?: number | null;
   precipitation_hours?: number | null;
   relative_humidity_2m_mean?: number | null;
   uv_index_max?: number | null;
@@ -51,6 +54,9 @@ export interface DailyForecast {
   relative_humidity_2m_mean: (number | null)[];
   precipitation_probability_max: (number | null)[];
   precipitation_sum: (number | null)[];
+  rain_sum: (number | null)[];
+  showers_sum: (number | null)[];
+  snowfall_sum: (number | null)[];
   precipitation_hours: (number | null)[];
   uv_index_max: (number | null)[];
   wind_speed_10m_max: (number | null)[];

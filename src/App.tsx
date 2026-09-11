@@ -15,7 +15,7 @@ type AppState =
   | { status: 'error'; errorType: 'not-found' | 'generic'; city: string; startDate: string; endDate: string }
   | { status: 'results'; forecast: TripForecast; startDate: string; endDate: string };
 
-const DEFAULT_TITLE = 'Tripcast — Weather Advice for Your Trip';
+const DEFAULT_TITLE = 'Tripcast';
 
 export default function App() {
   const [state, setState] = useState<AppState>({ status: 'empty' });

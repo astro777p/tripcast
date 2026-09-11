@@ -54,7 +54,7 @@ export default function EmptyState({ onSubmit }: EmptyStateProps) {
           Tripcast
         </h1>
         <p className="text-accent-700 text-base sm:text-lg leading-relaxed">
-          Pick a city and travel dates. Get a plain-language verdict on whether
+          Pick a city and travel dates. Get a simple verdict on whether
           the weather will cooperate, plus a packing list for the trip.
         </p>
       </div>
@@ -75,15 +75,15 @@ export default function EmptyState({ onSubmit }: EmptyStateProps) {
                 type="text"
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
-                placeholder="Lisbon"
+                placeholder="Pilani"
                 className="w-full pl-10 pr-4 py-2.5 text-base rounded-lg border border-accent-200 focus:border-accent-500 focus:ring-2 focus:ring-accent-50 outline-none transition-colors"
                 autoComplete="off"
               />
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
+          <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="min-w-0">
               <label htmlFor="start-date" className="block text-sm font-semibold text-accent-700 mb-1.5">
                 Start date
               </label>
@@ -100,7 +100,7 @@ export default function EmptyState({ onSubmit }: EmptyStateProps) {
                 />
               </div>
             </div>
-            <div>
+            <div className="min-w-0">
               <label htmlFor="end-date" className="block text-sm font-semibold text-accent-700 mb-1.5">
                 End date
               </label>

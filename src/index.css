@@ -8,6 +8,7 @@
   }
   body {
     @apply antialiased;
+    overflow-x: hidden;
     background-color: #F5F7F8;
     color: #1A1D1F;
     font-feature-settings: 'cv11', 'ss01';
