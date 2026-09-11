@@ -3,7 +3,6 @@ import type { DayForecast, TempUnit, WindUnit } from '@/types';
 import { convertTemp, convertWind, tempLabel, windLabel } from '@/utils/units';
 import { Droplets, Wind, Sun, Sunrise, Sunset, X, Gauge } from 'lucide-react';
 import WeatherIcon from './WeatherIcon';
-import { getDayVerdict } from '@/buildForecast';
 
 interface DayDetailModalProps {
   day: DayForecast;
@@ -38,8 +37,6 @@ function DetailRow({
 }
 
 export default function DayDetailModal({ day, tempUnit, windUnit, onClose }: DayDetailModalProps) {
-  const verdict = getDayVerdict(day);
-
   useEffect(() => {
     function handleKey(e: KeyboardEvent) {
       if (e.key === 'Escape') onClose();
@@ -71,7 +68,7 @@ export default function DayDetailModal({ day, tempUnit, windUnit, onClose }: Day
                 {formatDateLong(day.date)}
               </p>
               <p className="text-lg font-bold text-[#1A1D1F] leading-snug pr-4">
-                {verdict.text}
+                {day.verdict}
               </p>
             </div>
             <button

@@ -6,13 +6,14 @@ interface EmptyStateProps {
 }
 
 function todayISO(): string {
-  return new Date().toISOString().slice(0, 10);
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 }
 
 function maxDateISO(): string {
   const d = new Date();
   d.setDate(d.getDate() + 14);
-  return d.toISOString().slice(0, 10);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
 function formatDateLong(iso: string): string {
@@ -96,7 +97,7 @@ export default function EmptyState({ onSubmit }: EmptyStateProps) {
                   min={minDate}
                   max={maxDate}
                   onChange={(e) => setStartDate(e.target.value)}
-                  className="block w-full min-w-0 max-w-full box-border pl-10 pr-3 py-2.5 text-base rounded-lg border border-accent-200 focus:border-accent-500 focus:ring-2 focus:ring-accent-50 outline-none transition-colors"
+                  className="block w-full h-[46px] min-w-0 max-w-full box-border pl-10 pr-3 py-0 text-base rounded-lg border border-accent-200 focus:border-accent-500 focus:ring-2 focus:ring-accent-50 outline-none transition-colors"
                 />
               </div>
             </div>
@@ -113,7 +114,7 @@ export default function EmptyState({ onSubmit }: EmptyStateProps) {
                   min={startDate || minDate}
                   max={maxDate}
                   onChange={(e) => setEndDate(e.target.value)}
-                  className="block w-full min-w-0 max-w-full box-border pl-10 pr-3 py-2.5 text-base rounded-lg border border-accent-200 focus:border-accent-500 focus:ring-2 focus:ring-accent-50 outline-none transition-colors"
+                  className="block w-full h-[46px] min-w-0 max-w-full box-border pl-10 pr-3 py-0 text-base rounded-lg border border-accent-200 focus:border-accent-500 focus:ring-2 focus:ring-accent-50 outline-none transition-colors"
                 />
               </div>
             </div>

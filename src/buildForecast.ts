@@ -7,7 +7,7 @@ import type {
   TripForecast,
 } from '@/types';
 export interface DayVerdict { text: string; severity: Severity }
-type VerdictDay = Partial<DayForecast> & { tripDayIndex?: number };
+type VerdictDay = Pick<DayForecast, 'date' | 'rainChance' | 'precipitation' | 'snowfall' | 'precipitationHours' | 'feelsLike' | 'feelsLikeLow' | 'humidity' | 'uv' | 'windGusts' | 'daylightDuration' | 'sunshineDuration' | 'weatherCode' | 'severity'> & { tripDayIndex?: number };
 
 function conditionFromWeatherCode(weathercode: number): Condition | undefined {
   if (weathercode === 0) return 'clear';
@@ -24,26 +24,18 @@ function conditionFromWeatherCode(weathercode: number): Condition | undefined {
   return undefined;
 }
 
-const value = (raw: number | null | undefined, fallback = 0): number =>
-  typeof raw === 'number' && Number.isFinite(raw) ? raw : fallback;
-
 function pick(options: string[], day: VerdictDay, magnitude = 0): string {
   const offset = day.tripDayIndex ?? 0;
   return options[(Math.floor(Math.max(0, magnitude)) + offset) % options.length];
 }
 
 export function getDayVerdict(day: VerdictDay): DayVerdict {
-  const rainChance = value(day.precipitation_probability_max, value(day.rainChance));
-  const precipitation = value(day.precipitation_sum, value(day.precipitation));
-  const snowfall = value(day.snowfall_sum);
-  const rainHours = value(day.precipitation_hours);
-  const apparentMax = value(day.apparent_temperature_max, value(day.feelsLike));
-  const apparentMin = value(day.apparent_temperature_min, value(day.low));
-  const humidity = value(day.relative_humidity_2m_mean, value(day.humidity));
-  const uv = value(day.uv_index_max, value(day.uv));
-  const gusts = value(day.wind_gusts_10m_max);
+  const { rainChance, precipitation, snowfall, precipitationHours: rainHours } = day;
+  const apparentMax = day.feelsLike;
+  const apparentMin = day.feelsLikeLow;
+  const { humidity, uv, windGusts: gusts } = day;
 
-  if ([95, 96, 99].includes(day.weathercode ?? -1)) return { severity: 'avoid', text: pick([
+  if ([95, 96, 99].includes(day.weatherCode ?? -1)) return { severity: 'avoid', text: pick([
     "Thunderstorms expected today — keep the kids indoors, this isn't a day for the stroller or the park.",
     "Storms in the forecast — loud thunder and lightning aren't worth the risk with little ones, plan an indoor day.",
     'Real storm activity expected — best to stay inside today, thunder can be genuinely frightening for young kids too.',
@@ -113,7 +105,7 @@ export function getDayVerdict(day: VerdictDay): DayVerdict {
     'Breezy to gusty today — keep a hand on loose items and the stroller cover.',
   ], day, (gusts - 50) / 10) };
 
-  const ratio = value(day.daylight_duration) ? value(day.sunshine_duration) / value(day.daylight_duration) : 0;
+  const ratio = day.daylightDuration ? day.sunshineDuration / day.daylightDuration : 0;
   const dry = rainChance < 45 && precipitation === 0;
   if (ratio > 0.85 && apparentMax >= 15 && apparentMax <= 29) return { severity: 'good', text: 'Bright, easy day — great conditions for the park or a long stroller walk.' };
   if (ratio < 0.5 && dry) return { severity: 'good', text: 'Grey skies but calm and dry — no extra prep needed, the kids will not mind the clouds.' };
@@ -125,13 +117,13 @@ export function getDayVerdict(day: VerdictDay): DayVerdict {
 
 export function getPackingList(days: VerdictDay[]): string[] {
   const items = new Set<string>();
-  const snow = days.some((day) => value(day.snowfall_sum) > 0);
-  const rain = days.some((day) => value(day.snowfall_sum) <= 0 && value(day.precipitation_probability_max, value(day.rainChance)) >= 45);
-  const heat = days.some((day) => value(day.apparent_temperature_max, value(day.feelsLike)) >= 30);
-  const cold = days.some((day) => value(day.apparent_temperature_min, value(day.low)) <= 8);
-  const humidity = days.some((day) => value(day.relative_humidity_2m_mean, value(day.humidity)) >= 65);
-  const uv = days.some((day) => value(day.uv_index_max, value(day.uv)) >= 6);
-  const wind = days.some((day) => value(day.wind_gusts_10m_max) >= 50);
+  const snow = days.some((day) => day.snowfall > 0);
+  const rain = days.some((day) => day.snowfall <= 0 && day.rainChance >= 45);
+  const heat = days.some((day) => day.feelsLike >= 30);
+  const cold = days.some((day) => day.feelsLikeLow <= 8);
+  const humidity = days.some((day) => day.humidity >= 65);
+  const uv = days.some((day) => day.uv >= 6);
+  const wind = days.some((day) => day.windGusts >= 50);
   if (snow) ['Warm waterproof boots for the kids', 'Extra warm layers+ hand/foot warmers'].forEach((item) => items.add(item));
   if (rain) ['Stroller rain cover', 'Full spare outfit for the kids', 'Ziplock/wet bag for soaked clothes'].forEach((item) => items.add(item));
   if (heat) ['Extra water or electrolyte drinks', 'Light, breathable clothing for the kids', 'Stroller sun canopy/shade attachment'].forEach((item) => items.add(item));
@@ -142,11 +134,10 @@ export function getPackingList(days: VerdictDay[]): string[] {
 }
 
 export function getTripSummary(days: VerdictDay[]): string {
-  const verdicts = days.map((day) => getDayVerdict(day));
-  const avoid = days.filter((_, index) => verdicts[index].severity === 'avoid');
-  const caution = verdicts.filter((verdict) => verdict.severity === 'caution').length;
+  const avoid = days.filter((day) => day.severity === 'avoid');
+  const caution = days.filter((day) => day.severity === 'caution').length;
   if (avoid.length === days.length && days.length > 0) {
-    const problem = avoid.some((day) => value(day.precipitation_probability_max, value(day.rainChance)) >= 70 && value(day.precipitation_sum, value(day.precipitation)) >= 5) ? 'rain' : avoid.some((day) => value(day.apparent_temperature_max, value(day.feelsLike)) >= 35) ? 'heat' : 'cold';
+    const problem = avoid.some((day) => day.rainChance >= 70 && day.precipitation >= 5) ? 'rain' : avoid.some((day) => day.feelsLike >= 35) ? 'heat' : 'cold';
     const allAvoidText = problem === 'rain'
       ? 'Tough rain for the whole trip — worth having an indoor-heavy itinerary ready and keeping outdoor time short every day.'
       : problem === 'heat'
@@ -155,7 +146,7 @@ export function getTripSummary(days: VerdictDay[]): string {
     return allAvoidText;
   }
   if (avoid.length) {
-    const problem = avoid.some((day) => value(day.precipitation_probability_max, value(day.rainChance)) >= 70 && value(day.precipitation_sum, value(day.precipitation)) >= 5) ? 'rain' : avoid.some((day) => value(day.apparent_temperature_max, value(day.feelsLike)) >= 35) ? 'heat' : 'cold';
+    const problem = avoid.some((day) => day.rainChance >= 70 && day.precipitation >= 5) ? 'rain' : avoid.some((day) => day.feelsLike >= 35) ? 'heat' : 'cold';
     const names = avoid.map((day) => new Date(`${day.date}T00:00:00`).toLocaleDateString('en-US', { weekday: 'long' }));
     const timing = names.length === 1
       ? `on ${names[0]}`
@@ -213,33 +204,23 @@ export function buildForecastFromDaily(place: GeocodeMatch, daily: DailyForecast
       high,
       low,
       feelsLike,
+      feelsLikeLow: num(daily.apparent_temperature_min[i]),
       rainChance,
       precipitation,
+      precipitationHours: num(daily.precipitation_hours[i]),
+      snowfall,
       humidity: num(daily.relative_humidity_2m_mean[i]),
       windSpeed,
+      windGusts: num(daily.wind_gusts_10m_max[i]),
       uv,
+      daylightDuration: num(daily.daylight_duration[i]),
+      sunshineDuration: num(daily.sunshine_duration[i]),
+      weatherCode: weathercode,
       sunrise: formatClock(daily.sunrise[i]),
       sunset: formatClock(daily.sunset[i]),
       condition,
       verdict: '',
       severity: 'good',
-      temperature_2m_max: daily.temperature_2m_max[i],
-      temperature_2m_min: daily.temperature_2m_min[i],
-      apparent_temperature_max: daily.apparent_temperature_max[i],
-      apparent_temperature_min: daily.apparent_temperature_min[i],
-      precipitation_probability_max: daily.precipitation_probability_max[i],
-      precipitation_sum: daily.precipitation_sum[i],
-      rain_sum: daily.rain_sum[i],
-      showers_sum: daily.showers_sum[i],
-      snowfall_sum: daily.snowfall_sum[i],
-      precipitation_hours: daily.precipitation_hours[i],
-      relative_humidity_2m_mean: daily.relative_humidity_2m_mean[i],
-      uv_index_max: daily.uv_index_max[i],
-      wind_speed_10m_max: daily.wind_speed_10m_max[i],
-      wind_gusts_10m_max: daily.wind_gusts_10m_max[i],
-      daylight_duration: daily.daylight_duration[i],
-      sunshine_duration: daily.sunshine_duration[i],
-      weathercode: daily.weathercode[i],
     };
     const { text: verdict, severity } = getDayVerdict({ ...baseDay, tripDayIndex: i });
 

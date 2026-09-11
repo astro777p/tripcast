@@ -20,6 +20,19 @@ const DEFAULT_TITLE = 'Tripcast';
 export default function App() {
   const [state, setState] = useState<AppState>({ status: 'empty' });
   const requestId = useRef(0);
+  const requestController = useRef<AbortController | null>(null);
+
+  function beginRequest(): AbortSignal {
+    requestController.current?.abort();
+    const controller = new AbortController();
+    requestController.current = controller;
+    return controller.signal;
+  }
+
+  function cancelRequest() {
+    requestController.current?.abort();
+    requestController.current = null;
+  }
 
   useEffect(() => {
     switch (state.status) {
@@ -54,6 +67,7 @@ export default function App() {
       endDate: string,
       city: string,
       id: number,
+      signal: AbortSignal,
     ) => {
       try {
         const daily = await fetchDailyForecast(
@@ -61,11 +75,13 @@ export default function App() {
           place.longitude,
           startDate,
           endDate,
+          signal,
         );
         if (id !== requestId.current) return;
         const forecast = buildForecastFromDaily(place, daily);
         setState({ status: 'results', forecast, startDate, endDate });
-      } catch {
+      } catch (error) {
+        if (error instanceof Error && error.name === 'AbortError') return;
         if (id !== requestId.current) return;
         setState({ status: 'error', errorType: 'generic', city, startDate, endDate });
       }
@@ -76,10 +92,11 @@ export default function App() {
   const runSearch = useCallback(
     async (city: string, startDate: string, endDate: string) => {
       const id = ++requestId.current;
+      const signal = beginRequest();
       setState({ status: 'loading', city, startDate, endDate });
 
       try {
-        const matches = await fetchGeocodeMatches(city);
+        const matches = await fetchGeocodeMatches(city, signal);
         if (id !== requestId.current) return;
 
         if (matches.length === 0) {
@@ -92,8 +109,9 @@ export default function App() {
           return;
         }
 
-        await loadForecast(matches[0], startDate, endDate, city, id);
-      } catch {
+        await loadForecast(matches[0], startDate, endDate, city, id, signal);
+      } catch (error) {
+        if (error instanceof Error && error.name === 'AbortError') return;
         if (id !== requestId.current) return;
         setState({ status: 'error', errorType: 'generic', city, startDate, endDate });
       }
@@ -106,19 +124,22 @@ export default function App() {
       if (state.status !== 'choose') return;
       const { city, startDate, endDate } = state;
       const id = ++requestId.current;
+      const signal = beginRequest();
       setState({ status: 'loading', city, startDate, endDate });
-      void loadForecast(match, startDate, endDate, city, id);
+      void loadForecast(match, startDate, endDate, city, id, signal);
     },
     [state, loadForecast],
   );
 
   const handleReset = useCallback(() => {
     requestId.current += 1;
+    cancelRequest();
     setState({ status: 'empty' });
   }, []);
 
   const handleRetry = useCallback(() => {
     requestId.current += 1;
+    cancelRequest();
     setState({ status: 'empty' });
   }, []);
 
@@ -126,6 +147,7 @@ export default function App() {
     if (state.status !== 'results') return;
     const { forecast, startDate, endDate } = state;
     const id = ++requestId.current;
+    const signal = beginRequest();
     setState({ status: 'loading', city: forecast.city, startDate, endDate });
     void loadForecast(
       {
@@ -138,6 +160,7 @@ export default function App() {
       endDate,
       forecast.city,
       id,
+      signal,
     );
   }, [state, loadForecast]);
 

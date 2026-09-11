@@ -1,7 +1,37 @@
 import type { DailyForecast, GeocodeMatch } from '@/types';
 
-export async function fetchGeocodeMatches(name: string): Promise<GeocodeMatch[]> {
-  const response = await fetch(`/api/geocode?name=${encodeURIComponent(name)}`);
+const REQUEST_TIMEOUT_MS = 10000;
+
+async function fetchWithTimeout(url: string, signal?: AbortSignal): Promise<Response> {
+  const controller = new AbortController();
+  let timedOut = false;
+  const timeoutId = window.setTimeout(() => {
+    timedOut = true;
+    controller.abort();
+  }, REQUEST_TIMEOUT_MS);
+  const abort = () => controller.abort();
+
+  if (signal?.aborted) controller.abort();
+  else signal?.addEventListener('abort', abort, { once: true });
+
+  try {
+    const response = await fetch(url, { signal: controller.signal });
+    return response;
+  } catch (error) {
+    if (timedOut) {
+      const timeoutError = new Error('request_timeout');
+      timeoutError.name = 'TimeoutError';
+      throw timeoutError;
+    }
+    throw error;
+  } finally {
+    window.clearTimeout(timeoutId);
+    signal?.removeEventListener('abort', abort);
+  }
+}
+
+export async function fetchGeocodeMatches(name: string, signal?: AbortSignal): Promise<GeocodeMatch[]> {
+  const response = await fetchWithTimeout(`/api/geocode?name=${encodeURIComponent(name)}`, signal);
   if (!response.ok) {
     throw new Error('geocoding_failed');
   }
@@ -14,6 +44,7 @@ export async function fetchDailyForecast(
   longitude: number,
   startDate: string,
   endDate: string,
+  signal?: AbortSignal,
 ): Promise<DailyForecast> {
   const params = new URLSearchParams({
     latitude: String(latitude),
@@ -21,7 +52,7 @@ export async function fetchDailyForecast(
     start_date: startDate,
     end_date: endDate,
   });
-  const response = await fetch(`/api/forecast?${params}`);
+  const response = await fetchWithTimeout(`/api/forecast?${params}`, signal);
   if (!response.ok) {
     throw new Error('forecast_failed');
   }
