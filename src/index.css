@@ -20,6 +20,13 @@
   input[type='date']::-webkit-calendar-picker-indicator:hover {
     opacity: 1;
   }
+  input[type='date']::-webkit-date-and-time-value {
+    width: 100%;
+    text-align: center;
+  }
+  input[type='date']::-webkit-datetime-edit {
+    text-align: center;
+  }
   input[type='date'] {
     -webkit-appearance: none;
     appearance: none;

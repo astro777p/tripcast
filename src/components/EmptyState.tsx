@@ -97,7 +97,7 @@ export default function EmptyState({ onSubmit }: EmptyStateProps) {
                   min={minDate}
                   max={maxDate}
                   onChange={(e) => setStartDate(e.target.value)}
-                  className="block w-full h-[46px] min-w-0 max-w-full box-border pl-10 pr-3 py-0 text-center text-base rounded-lg border border-accent-200 focus:border-accent-500 focus:ring-2 focus:ring-accent-50 outline-none transition-colors"
+                  className="block w-full h-[46px] min-w-0 max-w-full box-border px-3 py-0 text-center text-base rounded-lg border border-accent-200 focus:border-accent-500 focus:ring-2 focus:ring-accent-50 outline-none transition-colors"
                 />
               </div>
             </div>
@@ -114,7 +114,7 @@ export default function EmptyState({ onSubmit }: EmptyStateProps) {
                   min={startDate || minDate}
                   max={maxDate}
                   onChange={(e) => setEndDate(e.target.value)}
-                  className="block w-full h-[46px] min-w-0 max-w-full box-border pl-10 pr-3 py-0 text-center text-base rounded-lg border border-accent-200 focus:border-accent-500 focus:ring-2 focus:ring-accent-50 outline-none transition-colors"
+                  className="block w-full h-[46px] min-w-0 max-w-full box-border px-3 py-0 text-center text-base rounded-lg border border-accent-200 focus:border-accent-500 focus:ring-2 focus:ring-accent-50 outline-none transition-colors"
                 />
               </div>
             </div>
