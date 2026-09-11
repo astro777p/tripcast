@@ -132,7 +132,7 @@ export function getPackingList(days: VerdictDay[]): string[] {
   const humidity = days.some((day) => value(day.relative_humidity_2m_mean, value(day.humidity)) >= 65);
   const uv = days.some((day) => value(day.uv_index_max, value(day.uv)) >= 6);
   const wind = days.some((day) => value(day.wind_gusts_10m_max) >= 50);
-  if (snow) ['Warm waterproof boots for the kids', 'Extra warm layers', 'Hand/foot warmers'].forEach((item) => items.add(item));
+  if (snow) ['Warm waterproof boots for the kids', 'Extra warm layers+ hand/foot warmers'].forEach((item) => items.add(item));
   if (rain) ['Stroller rain cover', 'Full spare outfit for the kids', 'Ziplock/wet bag for soaked clothes'].forEach((item) => items.add(item));
   if (heat) ['Extra water or electrolyte drinks', 'Light, breathable clothing for the kids', 'Stroller sun canopy/shade attachment'].forEach((item) => items.add(item));
   if (cold) ['Warm layers + hats/mittens for the kids', 'Light jacket for yourself'].forEach((item) => items.add(item));
