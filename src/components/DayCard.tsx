@@ -26,13 +26,13 @@ export default function DayCard({ day, tempUnit, windUnit, tag, onExpand }: DayC
   return (
     <button
       onClick={onExpand}
-      className="card-gradient rounded-xl border border-accent-100 p-4 w-full text-left transition-shadow hover:shadow-md focus:outline-none focus:ring-2 focus:ring-accent-300"
+      className="card-gradient rounded-xl border border-accent-100 dark:border-slate-700 p-4 w-full text-left transition-shadow hover:shadow-md focus:outline-none focus:ring-2 focus:ring-accent-300"
     >
       {/* Top row: date + dot (left), weather icon (right) */}
       <div className="flex items-start justify-between mb-3">
         <div className="flex items-center gap-2">
           <span className={`w-2.5 h-2.5 rounded-full flex-shrink-0 ${SEVERITY_DOT[day.severity]}`} />
-          <span className="text-sm font-medium text-accent-700">
+          <span className="text-sm font-medium text-accent-700 dark:text-slate-300">
             {formatDateLong(day.date)}
           </span>
         </div>
@@ -40,25 +40,25 @@ export default function DayCard({ day, tempUnit, windUnit, tag, onExpand }: DayC
       </div>
 
       {/* Verdict — largest, boldest element */}
-      <p className="text-lg font-bold text-[#1A1D1F] leading-snug mb-4">
+      <p className="text-lg font-bold text-[#1A1D1F] dark:text-slate-100 leading-snug mb-4">
         {day.verdict}
       </p>
 
       {/* Temperature block */}
       <div className="flex items-baseline gap-2 mb-1">
-        <span className="text-3xl font-extrabold text-[#1A1D1F]">
+        <span className="text-3xl font-extrabold text-[#1A1D1F] dark:text-slate-100">
           {convertTemp(day.high, tempUnit)}{tempLabel(tempUnit)}
         </span>
-        <span className="text-sm font-medium text-accent-600">
+        <span className="text-sm font-medium text-accent-600 dark:text-slate-300">
           / {convertTemp(day.low, tempUnit)}{tempLabel(tempUnit)}
         </span>
       </div>
-      <p className="text-xs text-accent-600 mb-3">
+      <p className="text-xs text-accent-600 dark:text-slate-400 mb-3">
         Feels like {convertTemp(day.feelsLike, tempUnit)}{tempLabel(tempUnit)}
       </p>
 
       {/* Icon-labeled detail row */}
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-accent-700">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-accent-700 dark:text-slate-300">
         <span className="flex items-center gap-1">
           <Droplets className="w-3.5 h-3.5 text-accent-400" strokeWidth={2} />
           {day.rainChance}% rain

@@ -11,7 +11,7 @@ export default function ErrorState({ type, onRetry }: ErrorStateProps) {
   return (
     <div className="w-full max-w-xl mx-auto px-5 pt-16 pb-10 sm:pt-24">
       <div className="flex flex-col items-center text-center">
-        <div className={`w-16 h-16 rounded-full flex items-center justify-center mb-5 ${isNotFound ? 'bg-accent-50' : 'bg-amber-50'}`}>
+        <div className={`w-16 h-16 rounded-full flex items-center justify-center mb-5 ${isNotFound ? 'bg-accent-50 dark:bg-slate-700' : 'bg-amber-50 dark:bg-amber-950/50'}`}>
           {isNotFound ? (
             <CloudOff className="w-8 h-8 text-accent-400" strokeWidth={1.5} />
           ) : (
@@ -19,11 +19,11 @@ export default function ErrorState({ type, onRetry }: ErrorStateProps) {
           )}
         </div>
 
-        <h2 className="text-2xl font-bold text-[#1A1D1F] mb-2">
+        <h2 className="text-2xl font-bold text-[#1A1D1F] dark:text-slate-100 mb-2">
           {isNotFound ? 'No forecast for that city' : 'Something went wrong'}
         </h2>
 
-        <p className="text-accent-700 text-base leading-relaxed mb-6 max-w-sm">
+        <p className="text-accent-700 dark:text-slate-300 text-base leading-relaxed mb-6 max-w-sm">
           {isNotFound
             ? 'Could not find weather data for the city you entered. Check the spelling or try a nearby major city.'
             : 'The forecast service is not responding right now. This is usually temporary, so please try again in a moment.'}

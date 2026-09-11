@@ -13,6 +13,10 @@
     color: #1A1D1F;
     font-feature-settings: 'cv11', 'ss01';
   }
+  html.dark body {
+    background-color: #15222A;
+    color: #E7F0F4;
+  }
   input[type='date']::-webkit-calendar-picker-indicator {
     cursor: pointer;
     opacity: 0.6;
@@ -57,5 +61,8 @@
   }
   .card-gradient {
     background: linear-gradient(135deg, #EAF3F8 0%, #FFFFFF 60%);
+  }
+  .dark .card-gradient {
+    background: linear-gradient(135deg, #203946 0%, #1B2D36 60%);
   }
 }

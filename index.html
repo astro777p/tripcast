@@ -9,6 +9,12 @@
       content="Enter a city and travel dates to get a plain-language weather verdict for your trip and a packing list tailored to the forecast."
     />
     <title>Tripcast — Weather Advice for Your Trip</title>
+    <script>
+      (() => {
+        const theme = localStorage.getItem('tripcast-theme');
+        if (theme === 'dark') document.documentElement.classList.add('dark');
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

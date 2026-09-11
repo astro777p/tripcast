@@ -61,28 +61,28 @@ export default function Results({ forecast, onReset, onReload }: ResultsProps) {
     <div className="w-full max-w-xl mx-auto px-5 pt-8 pb-6 sm:pt-12">
       {/* Top bar: city, unit toggles, reload, new search */}
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-        <span className="text-sm font-medium text-accent-700">{forecast.city}</span>
+        <span className="text-sm font-medium text-accent-700 dark:text-slate-300">{forecast.city}</span>
         <div className="flex flex-wrap items-center justify-between gap-3 order-3 basis-full pt-2 sm:order-none sm:basis-auto sm:pt-0">
           <div className="flex flex-wrap items-center gap-2">
             <div className="flex items-center gap-1">
               <button
                 onClick={toggleTemp}
-                className="text-xs font-semibold px-2.5 py-1 rounded-md border transition-colors"
+                className="text-xs font-semibold px-2.5 py-1 rounded-md border dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100 transition-colors"
               >
-                <span className={tempUnit === 'C' ? 'text-white bg-accent-500 px-1.5 py-0.5 rounded' : 'text-accent-600 px-1.5 py-0.5'}>°C</span>
-                <span className={tempUnit === 'F' ? 'text-white bg-accent-500 px-1.5 py-0.5 rounded' : 'text-accent-600 px-1.5 py-0.5'}>°F</span>
+                <span className={tempUnit === 'C' ? 'text-white bg-accent-500 px-1.5 py-0.5 rounded' : 'text-accent-600 dark:text-slate-300 px-1.5 py-0.5'}>°C</span>
+                <span className={tempUnit === 'F' ? 'text-white bg-accent-500 px-1.5 py-0.5 rounded' : 'text-accent-600 dark:text-slate-300 px-1.5 py-0.5'}>°F</span>
               </button>
               <button
                 onClick={toggleWind}
-                className="text-xs font-semibold px-2.5 py-1 rounded-md border transition-colors"
+                className="text-xs font-semibold px-2.5 py-1 rounded-md border dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100 transition-colors"
               >
-                <span className={windUnit === 'kmh' ? 'text-white bg-accent-500 px-1.5 py-0.5 rounded' : 'text-accent-600 px-1.5 py-0.5'}>km/h</span>
-                <span className={windUnit === 'mph' ? 'text-white bg-accent-500 px-1.5 py-0.5 rounded' : 'text-accent-600 px-1.5 py-0.5'}>mph</span>
+                <span className={windUnit === 'kmh' ? 'text-white bg-accent-500 px-1.5 py-0.5 rounded' : 'text-accent-600 dark:text-slate-300 px-1.5 py-0.5'}>km/h</span>
+                <span className={windUnit === 'mph' ? 'text-white bg-accent-500 px-1.5 py-0.5 rounded' : 'text-accent-600 dark:text-slate-300 px-1.5 py-0.5'}>mph</span>
               </button>
             </div>
             <button
               onClick={onReload}
-              className="flex items-center gap-1 text-xs font-medium text-accent-600 hover:text-accent-700 transition-colors"
+              className="flex items-center gap-1 text-xs font-medium text-accent-600 dark:text-slate-300 hover:text-accent-700 dark:hover:text-slate-100 transition-colors"
               aria-label="Reload forecast"
             >
               <RotateCcw className="w-3.5 h-3.5" strokeWidth={2} />
@@ -90,7 +90,7 @@ export default function Results({ forecast, onReset, onReload }: ResultsProps) {
           </div>
           <button
             onClick={scrollToPacking}
-            className="flex items-center gap-1.5 text-xs font-medium text-accent-600 hover:text-accent-700 transition-colors"
+            className="flex items-center gap-1.5 text-xs font-medium text-accent-600 dark:text-slate-300 hover:text-accent-700 dark:hover:text-slate-100 transition-colors"
           >
             <Luggage className="w-3.5 h-3.5" strokeWidth={2} />
             Packing list
@@ -104,7 +104,7 @@ export default function Results({ forecast, onReset, onReload }: ResultsProps) {
         </button>
       </div>
 
-      <h1 className="text-2xl sm:text-3xl font-extrabold text-[#1A1D1F] leading-tight mb-6 animate-fade-in-up">
+      <h1 className="text-2xl sm:text-3xl font-extrabold text-[#1A1D1F] dark:text-slate-100 leading-tight mb-6 animate-fade-in-up">
         {forecast.summary}
       </h1>
 

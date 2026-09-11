@@ -26,7 +26,7 @@ interface WeatherIconProps {
 export default function WeatherIcon({ condition, size = 48, className = '' }: WeatherIconProps) {
   const state = CONDITION_MAP[condition];
   return (
-    <div className={className} style={{ color: '#2C5F7C' }}>
+    <div className={`${className} text-accent-500 dark:text-sky-300`}>
       <WeatherSvg state={state} width={size} height={size} />
     </div>
   );

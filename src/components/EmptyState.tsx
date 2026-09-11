@@ -1,8 +1,12 @@
 import { useState } from 'react';
 import { Calendar, MapPin, Search } from 'lucide-react';
+import { Moon, Sun } from 'lucide-react';
+import type { Theme } from '@/App';
 
 interface EmptyStateProps {
   onSubmit: (city: string, startDate: string, endDate: string) => void;
+  theme: Theme;
+  onThemeChange: (theme: Theme) => void;
 }
 
 function todayISO(): string {
@@ -21,7 +25,7 @@ function formatDateLong(iso: string): string {
   return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
 }
 
-export default function EmptyState({ onSubmit }: EmptyStateProps) {
+export default function EmptyState({ onSubmit, theme, onThemeChange }: EmptyStateProps) {
   const [city, setCity] = useState('');
   const [startDate, setStartDate] = useState('');
   const [endDate, setEndDate] = useState('');
@@ -51,10 +55,10 @@ export default function EmptyState({ onSubmit }: EmptyStateProps) {
   return (
     <div className="w-full max-w-xl mx-auto px-5 pt-10 pb-6 sm:pt-16">
       <div className="text-center mb-8">
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-[#1A1D1F] tracking-tight mb-3">
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-[#1A1D1F] dark:text-slate-100 tracking-tight mb-3">
           Tripcast
         </h1>
-        <p className="text-accent-700 text-base sm:text-lg leading-relaxed">
+        <p className="text-accent-700 dark:text-slate-300 text-base sm:text-lg leading-relaxed">
           Pick a city and travel dates. Get a simple verdict on whether
           the weather will be family friendly, plus a packing list for everyone on the trip.
         </p>
@@ -62,11 +66,11 @@ export default function EmptyState({ onSubmit }: EmptyStateProps) {
 
       <form
         onSubmit={handleSubmit}
-        className="min-w-0 bg-white rounded-2xl border border-accent-100 p-5 sm:p-6 shadow-sm"
+        className="min-w-0 bg-white dark:bg-slate-800 rounded-2xl border border-accent-100 dark:border-slate-700 p-5 sm:p-6 shadow-sm"
       >
         <div className="space-y-4">
           <div>
-            <label htmlFor="city" className="block text-sm font-semibold text-accent-700 mb-1.5">
+            <label htmlFor="city" className="block text-sm font-semibold text-accent-700 dark:text-slate-300 mb-1.5">
               City
             </label>
             <div className="relative">
@@ -77,7 +81,7 @@ export default function EmptyState({ onSubmit }: EmptyStateProps) {
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
                 placeholder="Pilani"
-                className="w-full pl-10 pr-4 py-2.5 text-base rounded-lg border border-accent-200 focus:border-accent-500 focus:ring-2 focus:ring-accent-50 outline-none transition-colors"
+                className="w-full pl-10 pr-4 py-2.5 text-base rounded-lg border border-accent-200 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100 dark:placeholder:text-slate-400 focus:border-accent-500 focus:ring-2 focus:ring-accent-50 outline-none transition-colors"
                 autoComplete="off"
               />
             </div>
@@ -85,7 +89,7 @@ export default function EmptyState({ onSubmit }: EmptyStateProps) {
 
           <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="min-w-0">
-              <label htmlFor="start-date" className="block text-sm font-semibold text-accent-700 mb-1.5">
+              <label htmlFor="start-date" className="block text-sm font-semibold text-accent-700 dark:text-slate-300 mb-1.5">
                 Start date
               </label>
               <div className="relative min-w-0 max-w-full overflow-hidden">
@@ -97,12 +101,12 @@ export default function EmptyState({ onSubmit }: EmptyStateProps) {
                   min={minDate}
                   max={maxDate}
                   onChange={(e) => setStartDate(e.target.value)}
-                  className="block w-full h-[46px] min-w-0 max-w-full box-border px-3 py-0 text-center text-base rounded-lg border border-accent-200 focus:border-accent-500 focus:ring-2 focus:ring-accent-50 outline-none transition-colors"
+                  className="block w-full h-[46px] min-w-0 max-w-full box-border px-3 py-0 text-center text-base rounded-lg border border-accent-200 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100 focus:border-accent-500 focus:ring-2 focus:ring-accent-50 outline-none transition-colors"
                 />
               </div>
             </div>
             <div className="min-w-0">
-              <label htmlFor="end-date" className="block text-sm font-semibold text-accent-700 mb-1.5">
+              <label htmlFor="end-date" className="block text-sm font-semibold text-accent-700 dark:text-slate-300 mb-1.5">
                 End date
               </label>
               <div className="relative min-w-0 max-w-full overflow-hidden">
@@ -114,20 +118,20 @@ export default function EmptyState({ onSubmit }: EmptyStateProps) {
                   min={startDate || minDate}
                   max={maxDate}
                   onChange={(e) => setEndDate(e.target.value)}
-                  className="block w-full h-[46px] min-w-0 max-w-full box-border px-3 py-0 text-center text-base rounded-lg border border-accent-200 focus:border-accent-500 focus:ring-2 focus:ring-accent-50 outline-none transition-colors"
+                  className="block w-full h-[46px] min-w-0 max-w-full box-border px-3 py-0 text-center text-base rounded-lg border border-accent-200 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100 focus:border-accent-500 focus:ring-2 focus:ring-accent-50 outline-none transition-colors"
                 />
               </div>
             </div>
           </div>
 
           {startDate && endDate && new Date(endDate) >= new Date(startDate) && (
-            <p className="text-sm text-accent-600">
+            <p className="text-sm text-accent-600 dark:text-slate-300">
               {formatDateLong(startDate)} to {formatDateLong(endDate)}
             </p>
           )}
 
           {validationError && (
-            <p className="text-sm text-severity-avoid font-medium">{validationError}</p>
+            <p className="text-sm text-severity-avoid dark:text-red-300 font-medium">{validationError}</p>
           )}
 
           <button
@@ -137,8 +141,20 @@ export default function EmptyState({ onSubmit }: EmptyStateProps) {
             <Search className="w-4.5 h-4.5" strokeWidth={2} />
             Check the forecast
           </button>
+
         </div>
       </form>
+      <div className="flex items-center justify-center pt-4">
+        <button
+          type="button"
+          onClick={() => onThemeChange(theme === 'light' ? 'dark' : 'light')}
+          className="inline-flex items-center gap-2 rounded-lg border border-accent-200 px-3 py-1.5 text-sm font-semibold text-accent-700 transition-colors hover:bg-accent-50 focus:outline-none focus:ring-2 focus:ring-accent-300 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-700"
+          aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+        >
+          {theme === 'light' ? <Moon className="h-4 w-4" strokeWidth={2} /> : <Sun className="h-4 w-4" strokeWidth={2} />}
+          {theme === 'light' ? 'Dark' : 'Light'}
+        </button>
+      </div>
     </div>
   );
 }

@@ -26,12 +26,12 @@ function DetailRow({
   value: string;
 }) {
   return (
-    <div className="flex items-center justify-between py-3 border-b border-accent-100 last:border-0">
-      <span className="flex items-center gap-2.5 text-sm text-accent-700">
+    <div className="flex items-center justify-between py-3 border-b border-accent-100 dark:border-slate-700 last:border-0">
+      <span className="flex items-center gap-2.5 text-sm text-accent-700 dark:text-slate-300">
         {icon}
         {label}
       </span>
-      <span className="text-sm font-semibold text-[#1A1D1F]">{value}</span>
+      <span className="text-sm font-semibold text-[#1A1D1F] dark:text-slate-100">{value}</span>
     </div>
   );
 }
@@ -57,35 +57,35 @@ export default function DayDetailModal({ day, tempUnit, windUnit, onClose }: Day
       <div className="absolute inset-0 bg-black/30 animate-overlay-in" />
 
       <div
-        className="relative bg-white rounded-t-2xl sm:rounded-2xl shadow-xl w-full sm:max-w-md max-h-[85vh] overflow-y-auto animate-modal-in"
+        className="relative bg-white dark:bg-slate-800 rounded-t-2xl sm:rounded-2xl shadow-xl w-full sm:max-w-md max-h-[85vh] overflow-y-auto animate-modal-in"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header with close button */}
         <div className="card-gradient px-5 pt-5 pb-4 rounded-t-2xl sm:rounded-t-2xl">
           <div className="flex items-start justify-between">
             <div>
-              <p className="text-sm font-medium text-accent-700 mb-1">
+              <p className="text-sm font-medium text-accent-700 dark:text-slate-300 mb-1">
                 {formatDateLong(day.date)}
               </p>
-              <p className="text-lg font-bold text-[#1A1D1F] leading-snug pr-4">
+              <p className="text-lg font-bold text-[#1A1D1F] dark:text-slate-100 leading-snug pr-4">
                 {day.verdict}
               </p>
             </div>
             <button
               onClick={onClose}
-              className="flex-shrink-0 w-8 h-8 rounded-full bg-white/80 hover:bg-white flex items-center justify-center transition-colors"
+              className="flex-shrink-0 w-8 h-8 rounded-full bg-white/80 dark:bg-slate-700/80 hover:bg-white dark:hover:bg-slate-600 flex items-center justify-center transition-colors"
               aria-label="Close"
             >
-              <X className="w-4.5 h-4.5 text-accent-700" strokeWidth={2} />
+              <X className="w-4.5 h-4.5 text-accent-700 dark:text-slate-200" strokeWidth={2} />
             </button>
           </div>
           <div className="flex items-center gap-3 mt-4">
             <WeatherIcon condition={day.condition} size={36} />
             <div className="flex items-baseline gap-2">
-              <span className="text-3xl font-extrabold text-[#1A1D1F]">
+              <span className="text-3xl font-extrabold text-[#1A1D1F] dark:text-slate-100">
                 {convertTemp(day.high, tempUnit)}{tempLabel(tempUnit)}
               </span>
-              <span className="text-sm font-medium text-accent-600">
+              <span className="text-sm font-medium text-accent-600 dark:text-slate-300">
                 / {convertTemp(day.low, tempUnit)}{tempLabel(tempUnit)}
               </span>
             </div>

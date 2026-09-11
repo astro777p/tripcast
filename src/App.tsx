@@ -8,6 +8,8 @@ import ErrorState from '@/components/ErrorState';
 import Results from '@/components/Results';
 import CityPicker from '@/components/CityPicker';
 
+export type Theme = 'light' | 'dark';
+
 type AppState =
   | { status: 'empty' }
   | { status: 'loading'; city: string; startDate: string; endDate: string }
@@ -16,11 +18,22 @@ type AppState =
   | { status: 'results'; forecast: TripForecast; startDate: string; endDate: string };
 
 const DEFAULT_TITLE = 'Tripcast';
+const THEME_STORAGE_KEY = 'tripcast-theme';
+
+function getInitialTheme(): Theme {
+  return localStorage.getItem(THEME_STORAGE_KEY) === 'dark' ? 'dark' : 'light';
+}
 
 export default function App() {
   const [state, setState] = useState<AppState>({ status: 'empty' });
+  const [theme, setTheme] = useState<Theme>(getInitialTheme);
   const requestId = useRef(0);
   const requestController = useRef<AbortController | null>(null);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    localStorage.setItem(THEME_STORAGE_KEY, theme);
+  }, [theme]);
 
   function beginRequest(): AbortSignal {
     requestController.current?.abort();
@@ -165,10 +178,10 @@ export default function App() {
   }, [state, loadForecast]);
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ backgroundColor: '#F5F7F8' }}>
+    <div className="min-h-screen flex flex-col bg-[#F5F7F8] dark:bg-[#15222A]">
       <main className="flex-1 flex flex-col">
         {state.status === 'empty' && (
-          <EmptyState onSubmit={runSearch} />
+          <EmptyState theme={theme} onThemeChange={setTheme} onSubmit={runSearch} />
         )}
         {state.status === 'loading' && <LoadingState />}
         {state.status === 'choose' && (
