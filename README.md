@@ -1,3 +1,3 @@
-# tripcast
+# Tripcast
 
-[![Open in Bolt](https://bolt.new/static/open-in-bolt.svg)](https://bolt.new/~/sb1-3qnv141q)
+Tripcast is a weather-aware travel planning application that helps travelers decide whether the weather will cooperate with their trip and what to pack.
