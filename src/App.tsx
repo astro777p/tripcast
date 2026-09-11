@@ -42,7 +42,7 @@ export default function App() {
   }, [state]);
 
   useEffect(() => {
-    if (state.status === 'results') {
+    if (state.status === 'empty' || state.status === 'choose' || state.status === 'results') {
       window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
     }
   }, [state.status]);

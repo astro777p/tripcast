@@ -87,7 +87,7 @@ export default function EmptyState({ onSubmit }: EmptyStateProps) {
               <label htmlFor="start-date" className="block text-sm font-semibold text-accent-700 mb-1.5">
                 Start date
               </label>
-              <div className="relative min-w-0 max-w-full">
+              <div className="relative min-w-0 max-w-full overflow-hidden">
                 <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-accent-400 pointer-events-none" strokeWidth={2} />
                 <input
                   id="start-date"
@@ -104,7 +104,7 @@ export default function EmptyState({ onSubmit }: EmptyStateProps) {
               <label htmlFor="end-date" className="block text-sm font-semibold text-accent-700 mb-1.5">
                 End date
               </label>
-              <div className="relative min-w-0 max-w-full">
+              <div className="relative min-w-0 max-w-full overflow-hidden">
                 <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-accent-400 pointer-events-none" strokeWidth={2} />
                 <input
                   id="end-date"
