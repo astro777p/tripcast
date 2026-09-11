@@ -1,6 +1,18 @@
 export type Severity = 'good' | 'caution' | 'avoid';
 
-export type Condition = 'clear' | 'cloudy' | 'overcast' | 'rain' | 'storm' | 'snow';
+export type Condition =
+  | 'clear'
+  | 'mostly-clear'
+  | 'partly-cloudy'
+  | 'cloudy'
+  | 'overcast'
+  | 'fog'
+  | 'light-rain'
+  | 'rain'
+  | 'snow'
+  | 'snow-showers'
+  | 'storm'
+  | 'storm-rain';
 
 export interface DayForecast {
   date: string; // ISO date string

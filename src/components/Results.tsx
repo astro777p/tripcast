@@ -62,30 +62,32 @@ export default function Results({ forecast, onReset, onReload }: ResultsProps) {
       {/* Top bar: city, unit toggles, reload, new search */}
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
         <span className="text-sm font-medium text-accent-700">{forecast.city}</span>
-        <div className="flex flex-wrap items-center gap-3 order-3 basis-full pt-2 sm:order-none sm:basis-auto sm:pt-0">
-          <div className="flex items-center gap-1">
+        <div className="flex flex-wrap items-center justify-between gap-3 order-3 basis-full pt-2 sm:order-none sm:basis-auto sm:pt-0">
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="flex items-center gap-1">
+              <button
+                onClick={toggleTemp}
+                className="text-xs font-semibold px-2.5 py-1 rounded-md border transition-colors"
+              >
+                <span className={tempUnit === 'C' ? 'text-white bg-accent-500 px-1.5 py-0.5 rounded' : 'text-accent-600 px-1.5 py-0.5'}>°C</span>
+                <span className={tempUnit === 'F' ? 'text-white bg-accent-500 px-1.5 py-0.5 rounded' : 'text-accent-600 px-1.5 py-0.5'}>°F</span>
+              </button>
+              <button
+                onClick={toggleWind}
+                className="text-xs font-semibold px-2.5 py-1 rounded-md border transition-colors"
+              >
+                <span className={windUnit === 'kmh' ? 'text-white bg-accent-500 px-1.5 py-0.5 rounded' : 'text-accent-600 px-1.5 py-0.5'}>km/h</span>
+                <span className={windUnit === 'mph' ? 'text-white bg-accent-500 px-1.5 py-0.5 rounded' : 'text-accent-600 px-1.5 py-0.5'}>mph</span>
+              </button>
+            </div>
             <button
-              onClick={toggleTemp}
-              className="text-xs font-semibold px-2.5 py-1 rounded-md border transition-colors"
+              onClick={onReload}
+              className="flex items-center gap-1 text-xs font-medium text-accent-600 hover:text-accent-700 transition-colors"
+              aria-label="Reload forecast"
             >
-              <span className={tempUnit === 'C' ? 'text-white bg-accent-500 px-1.5 py-0.5 rounded' : 'text-accent-600 px-1.5 py-0.5'}>°C</span>
-              <span className={tempUnit === 'F' ? 'text-white bg-accent-500 px-1.5 py-0.5 rounded' : 'text-accent-600 px-1.5 py-0.5'}>°F</span>
-            </button>
-            <button
-              onClick={toggleWind}
-              className="text-xs font-semibold px-2.5 py-1 rounded-md border transition-colors"
-            >
-              <span className={windUnit === 'kmh' ? 'text-white bg-accent-500 px-1.5 py-0.5 rounded' : 'text-accent-600 px-1.5 py-0.5'}>km/h</span>
-              <span className={windUnit === 'mph' ? 'text-white bg-accent-500 px-1.5 py-0.5 rounded' : 'text-accent-600 px-1.5 py-0.5'}>mph</span>
+              <RotateCcw className="w-3.5 h-3.5" strokeWidth={2} />
             </button>
           </div>
-          <button
-            onClick={onReload}
-            className="flex items-center gap-1 text-xs font-medium text-accent-600 hover:text-accent-700 transition-colors"
-            aria-label="Reload forecast"
-          >
-            <RotateCcw className="w-3.5 h-3.5" strokeWidth={2} />
-          </button>
           <button
             onClick={scrollToPacking}
             className="flex items-center gap-1.5 text-xs font-medium text-accent-600 hover:text-accent-700 transition-colors"

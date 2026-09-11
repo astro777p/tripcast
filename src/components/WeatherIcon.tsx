@@ -4,11 +4,17 @@ import type { Condition } from '@/types';
 
 const CONDITION_MAP: Record<Condition, WeatherState> = {
   clear: 'sunny',
+  'mostly-clear': 'sunny',
+  'partly-cloudy': 'partlycloudy',
   cloudy: 'partlycloudy',
   overcast: 'cloudy',
-  rain: 'rainy',
-  storm: 'lightning-rainy',
+  fog: 'fog',
+  'light-rain': 'rainy',
+  rain: 'pouring',
   snow: 'snowy',
+  'snow-showers': 'snowy-rainy',
+  storm: 'lightning-rainy',
+  'storm-rain': 'lightning-rainy',
 };
 
 interface WeatherIconProps {

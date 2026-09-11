@@ -11,12 +11,16 @@ type VerdictDay = Partial<DayForecast> & { tripDayIndex?: number };
 
 function conditionFromWeatherCode(weathercode: number): Condition | undefined {
   if (weathercode === 0) return 'clear';
-  if (weathercode === 1) return 'clear';
-  if (weathercode === 2) return 'cloudy';
-  if (weathercode === 3 || weathercode === 45 || weathercode === 48) return 'overcast';
-  if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82].includes(weathercode)) return 'rain';
-  if ([71, 73, 75, 77, 85, 86].includes(weathercode)) return 'snow';
-  if ([95, 96, 99].includes(weathercode)) return 'storm';
+  if (weathercode === 1) return 'mostly-clear';
+  if (weathercode === 2) return 'partly-cloudy';
+  if (weathercode === 3) return 'overcast';
+  if (weathercode === 45 || weathercode === 48) return 'fog';
+  if ([51, 53, 55, 56, 57].includes(weathercode)) return 'light-rain';
+  if ([61, 63, 65, 66, 67, 80, 81, 82].includes(weathercode)) return 'rain';
+  if ([71, 73, 75, 77].includes(weathercode)) return 'snow';
+  if ([85, 86].includes(weathercode)) return 'snow-showers';
+  if (weathercode === 95) return 'storm';
+  if ([96, 99].includes(weathercode)) return 'storm-rain';
   return undefined;
 }
 
