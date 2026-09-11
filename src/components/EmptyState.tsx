@@ -55,13 +55,13 @@ export default function EmptyState({ onSubmit }: EmptyStateProps) {
         </h1>
         <p className="text-accent-700 text-base sm:text-lg leading-relaxed">
           Pick a city and travel dates. Get a simple verdict on whether
-          the weather will cooperate, plus a packing list for the trip.
+          the weather will be family friendly, plus a packing list for everyone on the trip.
         </p>
       </div>
 
       <form
         onSubmit={handleSubmit}
-        className="bg-white rounded-2xl border border-accent-100 p-5 sm:p-6 shadow-sm"
+        className="min-w-0 bg-white rounded-2xl border border-accent-100 p-5 sm:p-6 shadow-sm"
       >
         <div className="space-y-4">
           <div>
@@ -87,7 +87,7 @@ export default function EmptyState({ onSubmit }: EmptyStateProps) {
               <label htmlFor="start-date" className="block text-sm font-semibold text-accent-700 mb-1.5">
                 Start date
               </label>
-              <div className="relative">
+              <div className="relative min-w-0 max-w-full">
                 <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-accent-400 pointer-events-none" strokeWidth={2} />
                 <input
                   id="start-date"
@@ -96,7 +96,7 @@ export default function EmptyState({ onSubmit }: EmptyStateProps) {
                   min={minDate}
                   max={maxDate}
                   onChange={(e) => setStartDate(e.target.value)}
-                  className="w-full min-w-0 pl-10 pr-3 py-2.5 text-base rounded-lg border border-accent-200 focus:border-accent-500 focus:ring-2 focus:ring-accent-50 outline-none transition-colors"
+                  className="block w-full min-w-0 max-w-full box-border pl-10 pr-3 py-2.5 text-base rounded-lg border border-accent-200 focus:border-accent-500 focus:ring-2 focus:ring-accent-50 outline-none transition-colors"
                 />
               </div>
             </div>
@@ -104,7 +104,7 @@ export default function EmptyState({ onSubmit }: EmptyStateProps) {
               <label htmlFor="end-date" className="block text-sm font-semibold text-accent-700 mb-1.5">
                 End date
               </label>
-              <div className="relative">
+              <div className="relative min-w-0 max-w-full">
                 <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-accent-400 pointer-events-none" strokeWidth={2} />
                 <input
                   id="end-date"
@@ -113,7 +113,7 @@ export default function EmptyState({ onSubmit }: EmptyStateProps) {
                   min={startDate || minDate}
                   max={maxDate}
                   onChange={(e) => setEndDate(e.target.value)}
-                  className="w-full min-w-0 pl-10 pr-3 py-2.5 text-base rounded-lg border border-accent-200 focus:border-accent-500 focus:ring-2 focus:ring-accent-50 outline-none transition-colors"
+                  className="block w-full min-w-0 max-w-full box-border pl-10 pr-3 py-2.5 text-base rounded-lg border border-accent-200 focus:border-accent-500 focus:ring-2 focus:ring-accent-50 outline-none transition-colors"
                 />
               </div>
             </div>

@@ -25,7 +25,7 @@ export default function ErrorState({ type, onRetry }: ErrorStateProps) {
 
         <p className="text-accent-700 text-base leading-relaxed mb-6 max-w-sm">
           {isNotFound
-            ? 'I could not find weather data for the city you entered. Check the spelling or try a nearby major city.'
+            ? 'Could not find weather data for the city you entered. Check the spelling or try a nearby major city.'
             : 'The forecast service is not responding right now. This is usually temporary, so please try again in a moment.'}
         </p>
 

@@ -133,12 +133,11 @@ export function getPackingList(days: VerdictDay[]): string[] {
   const uv = days.some((day) => value(day.uv_index_max, value(day.uv)) >= 6);
   const wind = days.some((day) => value(day.wind_gusts_10m_max) >= 50);
   if (snow) ['Warm waterproof boots for the kids', 'Extra warm layers', 'Hand/foot warmers'].forEach((item) => items.add(item));
-  if (rain) ['Stroller rain cover', 'Full spare outfit for the kids (top and bottom)', 'Ziplock or wet bag for soaked clothes'].forEach((item) => items.add(item));
+  if (rain) ['Stroller rain cover', 'Full spare outfit for the kids', 'Ziplock/wet bag for soaked clothes'].forEach((item) => items.add(item));
   if (heat) ['Extra water or electrolyte drinks', 'Light, breathable clothing for the kids', 'Stroller sun canopy/shade attachment'].forEach((item) => items.add(item));
-  if (cold) ['Warm layer for the kids', 'Warm hat and mittens for the kids', 'Light jacket for yourself'].forEach((item) => items.add(item));
-  if (humidity) items.add('Extra water — humidity tires kids out faster than heat alone');
-  if (uv) ['Kid-safe mineral sunscreen', 'Sun hat with neck coverage', 'Sunglasses'].forEach((item) => items.add(item));
-  if (wind) items.add('Something to secure loose stroller gear');
+  if (cold) ['Warm layers + hats/mittens for the kids', 'Light jacket for yourself'].forEach((item) => items.add(item));
+  if (humidity) items.add('Extra water as humidity is high');
+  if (uv) ['Kid-safe mineral sunscreen', 'Sunglasses & sun hats with neck coverage'].forEach((item) => items.add(item));
   return [...items];
 }
 
